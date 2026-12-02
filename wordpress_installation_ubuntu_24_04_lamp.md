@@ -1,11 +1,11 @@
 # Install WordPress on Ubuntu 24.04.1 Using the LAMP Stack
 
 A practical, step-by-step guide to installing WordPress locally on
-Ubuntu 24.04.1 LTS using Apache, MariaDB, and PHP.
+Ubuntu 24.04.5 LTS using Apache, MariaDB, and PHP.
 
 > **Installation type:** Local practice environment\
 > **Access URL:** `http://localhost`\
-> **Operating system:** Ubuntu 24.04.1 LTS\
+> **Operating system:** Ubuntu 24.04.5 LTS\
 > **Web server:** Apache2\
 > **Database server:** MariaDB\
 > **PHP:** PHP 8.3\
@@ -91,7 +91,7 @@ stores the site's data.
 
 Before starting, make sure you have:
 
--   Ubuntu 24.04.1 LTS installed.
+-   Ubuntu 24.04.5 LTS installed.
 -   A user account with `sudo` privileges.
 -   An active internet connection to download packages and WordPress.
 -   Access to a terminal.
@@ -109,7 +109,7 @@ We will access the website through `http://localhost`.
 
 ------------------------------------------------------------------------
 
-## 3. Step 1 --- Update Ubuntu
+## 3. Step 1 :- Update Ubuntu
 
 It is good practice to refresh the package index and install available
 package updates before installing server software.
@@ -139,7 +139,7 @@ This confirms which Ubuntu release is running.
 
 ------------------------------------------------------------------------
 
-## 4. Step 2 --- Install the LAMP Stack
+## 4. Step 2:- Install the LAMP Stack
 
 Install Apache, MariaDB, PHP, and the PHP extensions commonly required
 by WordPress.
@@ -274,7 +274,7 @@ This verifies that the local web server is responding to HTTP requests.
 
 ------------------------------------------------------------------------
 
-## 5. Step 3 --- Secure MariaDB
+## 5. Step 3 :- Secure MariaDB
 
 MariaDB is the database server used to store WordPress information.
 Before creating the WordPress database, run the security configuration
@@ -341,7 +341,7 @@ This means you are now interacting with the database server.
 
 ------------------------------------------------------------------------
 
-## 6. Step 4 --- Create the WordPress Database and User
+## 6. Step 4 :- Create the WordPress Database and User
 
 WordPress needs a database to store posts, pages, comments, users, and
 configuration data.
@@ -532,7 +532,7 @@ wp-config-sample.php
 
 ------------------------------------------------------------------------
 
-## 8. Step 6 --- Configure WordPress Database Connection
+## 8. Step 6 :- Configure WordPress Database Connection
 
 WordPress needs database connection details so it can communicate with
 MariaDB.
@@ -645,7 +645,7 @@ and `xml`. The exact output can vary.
 
 ------------------------------------------------------------------------
 
-## 9. Step 7 --- Configure Apache Virtual Host for Local WordPress
+## 9. Step 7 :- Configure Apache Virtual Host for Local WordPress
 
 An Apache Virtual Host allows Apache to serve a particular website using
 a selected configuration.
@@ -777,9 +777,8 @@ Look for:
 Active: active (running)
 ```
 
-------------------------------------------------------------------------
 
-## 10. Step 8 --- Complete the WordPress Web Installation
+## 10. Step 8 :- Complete the WordPress Web Installation
 
 Now that Apache, PHP, MariaDB, and the WordPress files are configured,
 complete the installation through your browser.
@@ -832,9 +831,9 @@ You should now see the WordPress Dashboard.
 
 **Installation result:** WordPress is installed and running locally.
 
-------------------------------------------------------------------------
 
-## 11. Step 9 --- Configure Basic WordPress Settings
+
+## 11. Step 9 :- Configure Basic WordPress Settings
 
 After installation, configure the basic website settings.
 
@@ -902,7 +901,7 @@ visitors.
 
 ------------------------------------------------------------------------
 
-## 12. Step 10 --- Understand the WordPress Dashboard
+## 12. Step 10 :- Understand the WordPress Dashboard
 
 The WordPress Dashboard is the administration area used to manage the
 website.
