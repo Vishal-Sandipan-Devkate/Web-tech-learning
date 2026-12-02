@@ -11,8 +11,6 @@ Ubuntu 24.04.5 LTS using Apache, MariaDB, and PHP.
 > **PHP:** PHP 8.3\
 > **CMS:** WordPress
 
-------------------------------------------------------------------------
-
 ## 1. Project Overview
 
 ### 1.1 What are we building?
@@ -23,26 +21,12 @@ and manage websites without writing every page from scratch.
 
 The installation uses the **LAMP stack**.
 
-  -----------------------------------------------------------------------
-  Letter                  Component               Purpose
-  ----------------------- ----------------------- -----------------------
-  L                       Linux                   Operating system that
-                                                  runs the server
-                                                  software
-
-  A                       Apache                  Web server that
-                                                  receives browser
-                                                  requests and serves
-                                                  website content
-
-  M                       MariaDB                 Relational database
-                                                  that stores WordPress
-                                                  content and settings
-
-  P                       PHP                     Server-side programming
-                                                  language used by
-                                                  WordPress
-  -----------------------------------------------------------------------
+  | Letter | Component | Purpose  |
+  |:------:|:---------:|:--------:|
+  |L       | Linux     | Operating system that runs the server software |
+  |A       | Apache    | Web server that receives browser requests and serves website content |
+  |M       | MariaDB   | Relational database that stores WordPress content and settings |
+  |P       | PHP       | Server-side programming language used by WordPress |
 
 WordPress is the application installed on top of this stack.
 
@@ -85,8 +69,6 @@ settings. The generated page is then returned to the browser.
 Apache handles HTTP requests, PHP executes WordPress code, and MariaDB
 stores the site's data.
 
-------------------------------------------------------------------------
-
 ## 2. Prerequisites
 
 Before starting, make sure you have:
@@ -106,8 +88,6 @@ Because this is a **local practice installation**, you do not need:
 -   An externally accessible DNS record.
 
 We will access the website through `http://localhost`.
-
-------------------------------------------------------------------------
 
 ## 3. Step 1 :- Update Ubuntu
 
@@ -137,8 +117,6 @@ lsb_release -a
 
 This confirms which Ubuntu release is running.
 
-------------------------------------------------------------------------
-
 ## 4. Step 2:- Install the LAMP Stack
 
 Install Apache, MariaDB, PHP, and the PHP extensions commonly required
@@ -154,52 +132,24 @@ unzip wget curl -y
 ```
 
 ### Explanation of the packages
-
-  -----------------------------------------------------------------------
-  Package                             Purpose
-  ----------------------------------- -----------------------------------
-  `apache2`                           Installs the Apache HTTP web server
-
-  `mariadb-server`                    Installs the MariaDB database
-                                      server
-
-  `php`                               Installs PHP
-
-  `libapache2-mod-php`                Allows Apache to process PHP files
-                                      using the PHP module
-
-  `php-mysql`                         Allows PHP applications to
-                                      communicate with MySQL-compatible
-                                      databases such as MariaDB
-
-  `php-curl`                          Provides HTTP request functionality
-                                      to PHP
-
-  `php-gd`                            Provides image-processing
-                                      functionality
-
-  `php-mbstring`                      Supports multibyte string
-                                      operations
-
-  `php-xml`                           Provides XML-related functionality
-
-  `php-soap`                          Provides SOAP web-service support
-
-  `php-intl`                          Provides internationalization
-                                      functionality
-
-  `php-zip`                           Provides ZIP archive support
-
-  `php-bcmath`                        Provides arbitrary-precision
-                                      mathematics
-
-  `unzip`                             Extracts ZIP archives
-
-  `wget`                              Downloads files from the command
-                                      line
-
-  `curl`                              Transfers data to or from URLs
-  -----------------------------------------------------------------------
+  | Package | Purpose |
+  |:-------:|:-------:|
+  |`apache2`| Installs the Apache HTTP web server |
+  |`mariadb-server`| Installs the MariaDB database server |
+  |`php`           |Installs PHP |
+  |`libapache2-mod-php`| Allows Apache to process PHP filesusing the PHP module |
+  |`php-mysql` | Allows PHP applications to communicate with MySQL-compatible databases such as MariaDB |
+  |`php-curl` |  Provides HTTP request functionality to PHP |
+  |`php-gd`   |  Provides image-processing functionality |
+  |`php-mbstring`| Supports multibyte string operations |
+  |`php-xml`| Provides XML-related functionality |
+  |`php-soap`| Provides SOAP web-service support |
+  |`php-intl`| Provides internationalization functionality  |
+  |`php-zip`| Provides ZIP archive support |
+  |`php-bcmath`| Provides arbitrary-precision mathematics |
+  |`unzip`| Extracts ZIP archives |
+  |`wget`| Downloads files from the command line |
+  |`curl`| Transfers data to or from URLs  |
 
 The old Ubuntu 22.04 tutorial included `php-xmlrpc`. That package is not
 included in this installation command because it is not needed for a
@@ -272,8 +222,6 @@ If Apache is working and its default site is enabled, you should see the
 
 This verifies that the local web server is responding to HTTP requests.
 
-------------------------------------------------------------------------
-
 ## 5. Step 3 :- Secure MariaDB
 
 MariaDB is the database server used to store WordPress information.
@@ -289,36 +237,18 @@ authentication configuration.
 
 Typical recommendations for a local practice setup are:
 
-  -----------------------------------------------------------------------
-  Prompt                  Typical response        Reason
-  ----------------------- ----------------------- -----------------------
-  Enter current root      Press Enter if no       Uses the current root
-  password                password is set         authentication setup
-
-  Switch to Unix socket   Keep or enable it if    Allows local
-  authentication          appropriate             administrative access
-                                                  through the operating
-                                                  system account
-
-  Change root password    Usually keep socket     Ubuntu/MariaDB commonly
-                          authentication; do not  supports administrative
-                          set one just because an socket authentication
-                          old tutorial says so    
-
-  Remove anonymous users  Yes                     Removes accounts
-                                                  without a username
-
-  Disallow remote root    Yes                     Prevents remote
-  login                                           administrative root
-                                                  login
-
-  Remove test database    Yes                     Removes an unnecessary
-                                                  test database
-
-  Reload privilege tables Yes                     Applies privilege
-                                                  changes
-  -----------------------------------------------------------------------
-
+  | Prompt | Typical response | Reason |
+  |:------:|:----------------:|:------:|
+  | Enter current root | Press Enter if no | Uses the current root|
+  | password           | password is set   | authentication setup |
+  | Switch to Unix socket | Keep or enable it if | Allows local |
+  | authentication  | appropriate | administrative access through the operating system account |
+  | Change root password | Usually keep socket | Ubuntu/MariaDB commonly authentication; do not  supports administrative set one just because an socket authentication old tutorial says so |    
+  | Remove anonymous users |  Yes | Removes accounts without a username |
+  | Disallow remote root | Yes | Prevents remote login administrative root login |
+  | Remove test database | Yes | Removes an unnecessary test database |
+  | Reload privilege tables | Yes | Applies privilege changes |
+  
 **Note:** Read each prompt before answering. The exact sequence is not
 identical on every MariaDB installation. Do not assume that every prompt
 will appear.
@@ -338,8 +268,6 @@ MariaDB [(none)]>
 ```
 
 This means you are now interacting with the database server.
-
-------------------------------------------------------------------------
 
 ## 6. Step 4 :- Create the WordPress Database and User
 
@@ -457,8 +385,6 @@ EXIT;
 **Installation result:** The WordPress database and its dedicated
 database account have been created.
 
-------------------------------------------------------------------------
-
 ## 7. Step 5 --- Download WordPress
 
 Apache's default document directory on Ubuntu is:
@@ -522,16 +448,14 @@ wp-config-sample.php
 
 ### What are the important WordPress directories?
 
-  File or directory        Purpose
-  ------------------------ ---------------------------------------------
-  `wp-admin/`              Contains WordPress administration files
-  `wp-content/`            Stores themes, plugins, and uploaded media
-  `wp-includes/`           Contains core WordPress files and libraries
-  `index.php`              Main entry point used to load WordPress
-  `wp-config-sample.php`   Sample configuration file
-
-------------------------------------------------------------------------
-
+  |File or directory|    Purpose  |
+  |:--------------:|:------------:|
+  | `wp-admin/` | Contains WordPress administration files |
+  | `wp-content/` | Stores themes, plugins, and uploaded media |
+  | `wp-includes/` | Contains core WordPress files and libraries |
+  | `index.php` | Main entry point used to load WordPress |
+  | `wp-config-sample.php` | Sample configuration file |
+  
 ## 8. Step 6 :- Configure WordPress Database Connection
 
 WordPress needs database connection details so it can communicate with
@@ -574,18 +498,12 @@ Use the same password that you assigned to the MariaDB `wordpress` user.
 
 ### Explanation of the settings
 
-  -----------------------------------------------------------------------
-  Constant                            Meaning
-  ----------------------------------- -----------------------------------
-  `DB_NAME`                           Name of the WordPress database
-
-  `DB_USER`                           MariaDB username used by WordPress
-
-  `DB_PASSWORD`                       Password for that database user
-
-  `DB_HOST`                           Database server hostname;
-                                      `localhost` means the local machine
-  -----------------------------------------------------------------------
+| Constant | Typical response | Reason |
+|:--------:|:----------------:|:------:|
+| `DB_NAME` | `wordpress` | Name of the WordPress database |
+| `DB_USER` | `wordpress` | MariaDB username used by WordPress |
+| `DB_PASSWORD` | Your strong password | Password for the dedicated database user |
+| `DB_HOST` | `localhost` | Database server hostname; `localhost` means the local machine |
 
 Save the file in Nano:
 
@@ -643,8 +561,6 @@ This checks whether commonly needed PHP modules are loaded.
 You should see module names such as `mysqli`, `curl`, `gd`, `mbstring`,
 and `xml`. The exact output can vary.
 
-------------------------------------------------------------------------
-
 ## 9. Step 7 :- Configure Apache Virtual Host for Local WordPress
 
 An Apache Virtual Host allows Apache to serve a particular website using
@@ -696,36 +612,17 @@ Add the following configuration:
 
 ### Explanation of the configuration
 
-  -----------------------------------------------------------------------
-  Directive                           Purpose
-  ----------------------------------- -----------------------------------
-  `<VirtualHost *:80>`                Defines a website configuration
-                                      listening on HTTP port 80
-
-  `ServerName localhost`              Identifies this local website by
-                                      the hostname `localhost`
-
-  `DocumentRoot`                      Sets the directory containing the
-                                      website files
-
-  `<Directory ...>`                   Applies settings to the WordPress
-                                      directory
-
-  `Options FollowSymLinks`            Allows Apache to follow symbolic
-                                      links
-
-  `AllowOverride All`                 Allows `.htaccess` files to
-                                      override permitted Apache settings
-
-  `Require all granted`               Allows requests to access this
-                                      directory
-
-  `ErrorLog`                          Defines where Apache writes errors
-                                      for this site
-
-  `CustomLog`                         Defines where Apache writes access
-                                      records
-  -----------------------------------------------------------------------
+  | Directive | Purpose |
+|:---------:|:-------:|
+| `<VirtualHost *:80>` | Defines a website configuration listening on HTTP port 80 |
+| `ServerName localhost` | Identifies this local website by the hostname `localhost` |
+| `DocumentRoot` | Sets the directory containing the website files |
+| `<Directory ...>` | Applies settings to the WordPress directory |
+| `Options FollowSymLinks` | Allows Apache to follow symbolic links |
+| `AllowOverride All` | Allows `.htaccess` files to override permitted Apache settings |
+| `Require all granted` | Allows requests to access this directory |
+| `ErrorLog` | Defines where Apache writes errors for this site |
+| `CustomLog` | Defines where Apache writes access records |
 
 Save and exit Nano.
 
@@ -845,17 +742,16 @@ Navigate to:
 
 Review the following:
 
-  Setting             Suggested local practice value
-  ------------------- ----------------------------------------------
-  Site Title          A name for your practice website
-  Tagline             A short description of the website
-  WordPress Address   `http://localhost`
-  Site Address        `http://localhost`
-  Site Language       Your preferred language
-  Timezone            Choose a city in the `Asia/Kolkata` timezone
-  Date Format         Your preferred date format
-  Time Format         Your preferred time format
-
+| Setting | Suggested local practice value |
+|:-------:|:-----------------------------:|
+| Site Title | A name for your practice website |
+| Tagline | A short description of the website |
+| WordPress Address | `http://localhost` |
+| Site Address | `http://localhost` |
+| Site Language | Your preferred language |
+| Timezone | Choose a city in the `Asia/Kolkata` timezone |
+| Date Format | Your preferred date format |
+| Time Format | Your preferred time format |
 Click **Save Changes**.
 
 **Important:** Do not change the WordPress Address or Site Address
@@ -899,25 +795,23 @@ the site enabled while it is only a local practice website.
 This is appropriate because the website is not intended for public
 visitors.
 
-------------------------------------------------------------------------
-
 ## 12. Step 10 :- Understand the WordPress Dashboard
 
 The WordPress Dashboard is the administration area used to manage the
 website.
 
-  Dashboard menu   Purpose
-  ---------------- ------------------------------------------------
-  Dashboard        Displays an overview of the website
-  Posts            Creates and manages blog posts
-  Media            Manages uploaded images, videos, and documents
-  Pages            Creates static pages such as About and Contact
-  Comments         Reviews and moderates comments
-  Appearance       Manages themes and site appearance
-  Plugins          Adds or manages website functionality
-  Users            Creates and manages user accounts and roles
-  Tools            Provides utilities such as import and export
-  Settings         Controls general website configuration
+| Dashboard menu | Purpose |
+|:--------------:|:-------:|
+| Dashboard | Displays an overview of the website |
+| Posts | Creates and manages blog posts |
+| Media | Manages uploaded images, videos, and documents |
+| Pages | Creates static pages such as About and Contact |
+| Comments | Reviews and moderates comments |
+| Appearance | Manages themes and site appearance |
+| Plugins | Adds or manages website functionality |
+| Users | Creates and manages user accounts and roles |
+| Tools | Provides utilities such as import and export |
+| Settings | Controls general website configuration |
 
 ### 12.1 Posts
 
@@ -987,8 +881,6 @@ Each role has different permissions.
 
 The Settings area contains options for general configuration, writing,
 reading, discussion, media, permalinks, and privacy.
-
-------------------------------------------------------------------------
 
 ## 13. Step 11 --- Verify the Complete Installation
 
@@ -1066,7 +958,6 @@ ls -la /var/www/html/wordpress
 -   [ ] WordPress opens at `http://localhost`.
 -   [ ] WordPress dashboard opens at `http://localhost/wp-admin`.
 
-------------------------------------------------------------------------
 
 ## 14. Why We Did Not Install Let's Encrypt SSL
 
@@ -1093,8 +984,6 @@ Therefore, for this practice installation:
 For a future public deployment, configure a real domain, DNS records,
 firewall access, and HTTPS. Do not expose this practice installation to
 the internet without appropriate security hardening.
-
-------------------------------------------------------------------------
 
 ## 15. Troubleshooting Common Problems
 
@@ -1208,41 +1097,23 @@ appearing in `php -m` does not always prove that the Apache PHP
 environment has loaded it. Review Apache's logs and module configuration
 if necessary.
 
-------------------------------------------------------------------------
-
 ## 16. Useful Commands for Daily Administration
 
-  -----------------------------------------------------------------------------------------
-  Task                                Command
-  ----------------------------------- -----------------------------------------------------
-  Start Apache                        `sudo systemctl start apache2`
-
-  Stop Apache                         `sudo systemctl stop apache2`
-
-  Restart Apache                      `sudo systemctl restart apache2`
-
-  Reload Apache                       `sudo systemctl reload apache2`
-
-  Check Apache                        `sudo systemctl status apache2`
-
-  Start MariaDB                       `sudo systemctl start mariadb`
-
-  Stop MariaDB                        `sudo systemctl stop mariadb`
-
-  Restart MariaDB                     `sudo systemctl restart mariadb`
-
-  Check MariaDB                       `sudo systemctl status mariadb`
-
-  Open MariaDB shell as admin         `sudo mariadb`
-
-  Test Apache configuration           `sudo apache2ctl configtest`
-
-  View Apache error log               `sudo tail -f /var/log/apache2/error.log`
-
-  View WordPress site error log       `sudo tail -f /var/log/apache2/wordpress_error.log`
-  -----------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------
+  | Task | Command |
+|:----:|:-------:|
+| Start Apache | `sudo systemctl start apache2` |
+| Stop Apache | `sudo systemctl stop apache2` |
+| Restart Apache | `sudo systemctl restart apache2` |
+| Reload Apache | `sudo systemctl reload apache2` |
+| Check Apache | `sudo systemctl status apache2` |
+| Start MariaDB | `sudo systemctl start mariadb` |
+| Stop MariaDB | `sudo systemctl stop mariadb` |
+| Restart MariaDB | `sudo systemctl restart mariadb` |
+| Check MariaDB | `sudo systemctl status mariadb` |
+| Open MariaDB shell as admin | `sudo mariadb` |
+| Test Apache configuration | `sudo apache2ctl configtest` |
+| View Apache error log | `sudo tail -f /var/log/apache2/error.log` |
+| View WordPress site error log | `sudo tail -f /var/log/apache2/wordpress_error.log` |
 
 ## 17. What We Learned
 
@@ -1272,7 +1143,7 @@ administration concepts:
                   LOCAL UBUNTU MACHINE
                 Ubuntu 24.04.1 LTS
                          |
-              +----------+----------+
+              +----- ----+----------+
               |                     |
               v                     v
           Web Browser          Linux Services
@@ -1316,10 +1187,7 @@ After completing the installation, continue with these topics:
 8.  **Cloud deployment:** Deploy the application on a public Linux
     server with a domain name and HTTPS.
 
-------------------------------------------------------------------------
-
 ## Conclusion
-
 We successfully installed WordPress on Ubuntu 24.04.1 LTS using the LAMP
 stack.
 
