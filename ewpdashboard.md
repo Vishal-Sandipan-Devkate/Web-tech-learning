@@ -33,7 +33,8 @@ Log in using WordPress administrator credentials.
 
 ### Step 4: Understand the Dashboard
 Explore these sections:
-
+|Menu Items|Description|
+|:--------:|:---------:|
 | Menu | What you will learn |
 | Dashboard | Website overview |
 | Posts |	Create blog articles |
